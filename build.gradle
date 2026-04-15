@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group 'com.example'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+dependencies {
+    // Servlet Jakarta
+    compileOnly('jakarta.servlet:jakarta.servlet-api:6.0.0')
+
+    // Spring (Jakarta)
+    implementation("org.springframework:spring-webmvc:6.1.6")
+
+    // Thymeleaf
+    implementation("org.thymeleaf:thymeleaf-spring6:3.1.3.RELEASE")
+
+    // JSON (BẮT BUỘC cho @RequestBody)
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.17.2")
+
+    // Validation Jakarta
+    implementation("jakarta.validation:jakarta.validation-api:3.0.2")
+    implementation("org.hibernate.validator:hibernate-validator:8.0.1.Final")
+
+    // EL (Hibernate Validator cần)
+    implementation("org.glassfish:jakarta.el:4.0.2")
+}
+
+test {
+    useJUnitPlatform()
+}
